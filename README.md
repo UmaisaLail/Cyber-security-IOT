@@ -107,31 +107,312 @@ When launching the simulation, the dashboard serves as the **Human-Machine Inter
 
 ## 5. Installation & Usage
 
-### Prerequisites
-*   Python 3.9+
-*   MongoDB (Running locally on default port 27017)
+---
 
-### Step 1: Environment Setup
+## 🪟 Windows Setup (Complete Beginner Guide)
+
+This section provides **step-by-step instructions** for Windows users with **zero technical knowledge**. Follow each step carefully.
+
+---
+
+### 📋 Prerequisites - What You Need to Install First
+
+Before running this project, you need to install 3 things on your computer:
+1. **Python** (The programming language)
+2. **Git** (To download the project)
+3. **MongoDB** (The database)
+
+---
+
+### 🐍 Step 1: Install Python
+
+1. **Open your web browser** and go to: https://www.python.org/downloads/
+2. Click the big yellow button that says **"Download Python 3.xx.x"** (the latest version)
+3. Once downloaded, **double-click the installer file** (it will be in your Downloads folder)
+4. ⚠️ **IMPORTANT:** On the first screen, **CHECK THE BOX** that says:
+   - ✅ **"Add Python to PATH"** (This is at the bottom of the installer window)
+5. Click **"Install Now"**
+6. Wait for installation to complete, then click **"Close"**
+
+**✅ Verify Python is installed:**
+1. Press `Windows Key + R` on your keyboard
+2. Type `cmd` and press Enter (this opens Command Prompt)
+3. Type the following and press Enter:
+   ```
+   python --version
+   ```
+4. You should see something like `Python 3.11.x` - this means it worked!
+
+---
+
+### 📦 Step 2: Install Git
+
+1. Go to: https://git-scm.com/download/win
+2. The download should start automatically. If not, click **"Click here to download manually"**
+3. **Double-click the downloaded installer**
+4. Click **"Next"** on every screen (keep all default options)
+5. Click **"Install"**
+6. Click **"Finish"** when done
+
+**✅ Verify Git is installed:**
+1. Open Command Prompt (Press `Windows Key + R`, type `cmd`, press Enter)
+2. Type:
+   ```
+   git --version
+   ```
+3. You should see something like `git version 2.xx.x`
+
+---
+
+### 🍃 Step 3: Install MongoDB
+
+1. Go to: https://www.mongodb.com/try/download/community
+2. Under **"MongoDB Community Server"**, make sure:
+   - Version: Select the latest version
+   - Platform: **Windows**
+   - Package: **msi**
+3. Click **"Download"**
+4. **Double-click the downloaded `.msi` file**
+5. Click **"Next"**
+6. Accept the license agreement, click **"Next"**
+7. Choose **"Complete"** installation, click **"Next"**
+8. ⚠️ **IMPORTANT:** Make sure **"Install MongoDB as a Service"** is checked
+9. ✅ Check **"Install MongoDB Compass"** (this is a visual tool to see your data)
+10. Click **"Next"**, then **"Install"**
+11. Click **"Finish"**
+
+**✅ Verify MongoDB is running:**
+1. Press `Windows Key + R`
+2. Type `services.msc` and press Enter
+3. Scroll down and find **"MongoDB Server"**
+4. It should say **"Running"** in the Status column
+5. If it says "Stopped", right-click it and select **"Start"**
+
+---
+
+### 📥 Step 4: Download This Project
+
+1. **Create a folder** where you want to store the project:
+   - Open File Explorer
+   - Go to `C:\` drive
+   - Right-click → New → Folder
+   - Name it `Projects`
+
+2. **Open Command Prompt:**
+   - Press `Windows Key + R`
+   - Type `cmd` and press Enter
+
+3. **Navigate to your Projects folder:**
+   ```
+   cd C:\Projects
+   ```
+
+4. **Download the project:**
+   ```
+   git clone https://github.com/UmaisaLail/Cyber-security-IOT.git
+   ```
+   Wait for it to finish (you'll see files being downloaded)
+
+5. **Enter the project folder:**
+   ```
+   cd Cyber-security-IOT
+   ```
+
+---
+
+### 🔧 Step 5: Create a Virtual Environment (Recommended)
+
+A virtual environment keeps this project's files separate from other projects. This prevents conflicts.
+
+1. **Make sure you're in the project folder** (from Step 4)
+
+2. **Create the virtual environment:**
+   ```
+   python -m venv venv
+   ```
+   (Wait a few seconds - a new folder called `venv` will be created)
+
+3. **Activate the virtual environment:**
+   ```
+   venv\Scripts\activate
+   ```
+   
+   ✅ **Success indicator:** You should now see `(venv)` at the beginning of your command line, like this:
+   ```
+   (venv) C:\Projects\Cyber-security-IOT>
+   ```
+
+⚠️ **Note:** Every time you open a new Command Prompt to work on this project, you need to:
+1. Navigate to the project folder: `cd C:\Projects\Cyber-security-IOT`
+2. Activate the virtual environment: `venv\Scripts\activate`
+
+---
+
+### 📚 Step 6: Install Project Dependencies
+
+With your virtual environment activated (you should see `(venv)` at the start of the line):
+
+1. **Upgrade pip first** (pip is Python's package installer):
+   ```
+   python -m pip install --upgrade pip
+   ```
+
+2. **Install PyTorch** (the AI framework - this may take a few minutes):
+   ```
+   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+   ```
+   
+   ⚠️ If you have an NVIDIA GPU and want faster performance, use this instead:
+   ```
+   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+   ```
+
+3. **Install PyTorch Geometric** (for graph neural networks):
+   ```
+   pip install torch-geometric
+   ```
+
+4. **Install all other required packages:**
+   ```
+   pip install -r requirements.txt
+   ```
+   (This will take a few minutes - you'll see many packages being downloaded)
+
+**✅ Verify installation:**
+```
+pip list
+```
+You should see a long list of installed packages including `torch`, `streamlit`, `pymongo`, etc.
+
+---
+
+### 🗄️ Step 7: Initialize the Database
+
+This step sets up the database with the plant's physical topology (how sensors connect to each other).
+
+**Run this command:**
+```
+python src/utils/db_sync.py
+```
+
+**✅ Expected Output:**
+```
+✅ Topology sync complete!
+```
+
+If you see an error about MongoDB connection, make sure MongoDB is running (see Step 3 verification).
+
+---
+
+### 🚀 Step 8: Run the Dashboard
+
+Now let's launch the main application!
+
+1. **Set the Python path and run the dashboard:**
+   ```
+   set PYTHONPATH=.
+   streamlit run src/utils/dashboard.py
+   ```
+
+2. **Wait a few seconds** - you'll see output like:
+   ```
+   You can now view your Streamlit app in your browser.
+
+   Local URL: http://localhost:8501
+   Network URL: http://192.168.x.x:8501
+   ```
+
+3. **Your web browser should open automatically** showing the dashboard. If it doesn't:
+   - Open your web browser (Chrome, Firefox, Edge, etc.)
+   - Go to: `http://localhost:8501`
+
+4. **🎉 Congratulations!** You should now see the Industrial Security Dashboard!
+
+---
+
+### 🛑 How to Stop the Dashboard
+
+When you're done using the dashboard:
+1. Go back to the Command Prompt window where it's running
+2. Press `Ctrl + C` on your keyboard
+3. Type `Y` and press Enter if it asks for confirmation
+
+---
+
+### 🔄 Quick Start (After First-Time Setup)
+
+Once you've completed the setup above, here's how to run the project in the future:
+
+1. **Open Command Prompt** (`Windows Key + R`, type `cmd`, press Enter)
+
+2. **Navigate to project and activate environment:**
+   ```
+   cd C:\Projects\Cyber-security-IOT
+   venv\Scripts\activate
+   ```
+
+3. **Run the dashboard:**
+   ```
+   set PYTHONPATH=.
+   streamlit run src/utils/dashboard.py
+   ```
+
+---
+
+### ❓ Troubleshooting Common Issues
+
+#### Issue: "python is not recognized as an internal or external command"
+**Solution:** Python wasn't added to PATH. Reinstall Python and make sure to check "Add Python to PATH" during installation.
+
+#### Issue: "pip is not recognized"
+**Solution:** Same as above - reinstall Python with "Add Python to PATH" checked.
+
+#### Issue: "No module named 'torch'" or similar
+**Solution:** Make sure your virtual environment is activated (you should see `(venv)` at the start of the command line). Then run `pip install -r requirements.txt` again.
+
+#### Issue: "Connection refused" or MongoDB errors
+**Solution:** MongoDB is not running. Open Services (`Windows Key + R`, type `services.msc`), find "MongoDB Server", right-click and select "Start".
+
+#### Issue: "PYTHONPATH" errors
+**Solution:** Make sure you run `set PYTHONPATH=.` before running the streamlit command. The `.` means "current folder".
+
+#### Issue: Virtual environment won't activate (PowerShell)
+**Solution:** If using PowerShell instead of Command Prompt, you may need to run:
+```
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+Then try activating again: `venv\Scripts\activate`
+
+#### Issue: "torch-geometric" installation fails
+**Solution:** Install it separately after PyTorch:
+```
+pip install torch-scatter torch-sparse torch-cluster torch-spline-conv -f https://data.pyg.org/whl/torch-2.0.0+cpu.html
+pip install torch-geometric
+```
+
+---
+
+## 🍎 Mac/Linux Setup
+
 ```bash
-# Clone the repository
-git clone https://github.com/your-repo/industrial-security-gnn-rl.git
+# Clone and enter project
+git clone https://github.com/UmaisaLail/Cyber-security-IOT.git
 cd Cyber-security-IOT
 
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
 # Install dependencies
+pip install --upgrade pip
+pip install torch torchvision torchaudio
+pip install torch-geometric
 pip install -r requirements.txt
-```
 
-### Step 2: Database Synchronization
-Initialize the MongoDB topology vault. This maps the physics of the plant into the database.
-```bash
+# Initialize database (make sure MongoDB is running)
 python3 src/utils/db_sync.py
-```
-*Expected Output:* `✅ Topology sync complete!`
 
-### Step 3: Run the Dashboard
-Launch the Human-Machine Interface to view the simulation.
-```bash
-# Ensure PYTHONPATH is set to include the project root
+# Run dashboard
 PYTHONPATH=. streamlit run src/utils/dashboard.py
 ```
 
@@ -151,6 +432,13 @@ PYTHONPATH=. streamlit run src/utils/dashboard.py
 └── README.md
 ```
 
-## Contact
-**Lead Architect:** [Your Name]
+## 7. Contact
+**Lead Architect:** Umaisa Lail  
+**GitHub:** [@UmaisaLail](https://github.com/UmaisaLail)  
 **Focus:** Industrial AI, Critical Infrastructure Protection
+
+---
+
+## 8. License
+
+This project is for educational and research purposes.
