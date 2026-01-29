@@ -115,7 +115,7 @@ When launching the simulation, the dashboard serves as the **Human-Machine Inter
 ```bash
 # Clone the repository
 git clone https://github.com/your-repo/industrial-security-gnn-rl.git
-cd industrial-security-gnn-rl
+cd Cyber-security-IOT
 
 # Install dependencies
 pip install -r requirements.txt
