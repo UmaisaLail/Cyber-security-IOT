@@ -1,0 +1,14 @@
+[Unit]
+Description=SWaT Industrial Security Dashboard
+After=network.target mongodb.service
+
+[Service]
+User=root
+WorkingDirectory=/var/www/industrial-security-gnn-rl
+Environment="PYTHONPATH=/var/www/industrial-security-gnn-rl"
+Environment="MONGO_URI=mongodb://localhost:27017/"
+ExecStart=/var/www/industrial-security-gnn-rl/venv/bin/streamlit run src/utils/dashboard.py --server.port 8501 --server.address 127.0.0.1
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

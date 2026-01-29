@@ -1,0 +1,23 @@
+# Core ML/DL
+torch>=2.0.0
+torch-geometric
+numpy
+pandas
+
+# Machine Learning
+scikit-learn
+
+# Reinforcement Learning
+gymnasium
+stable-baselines3[extra]
+
+# Visualization & Dashboard
+matplotlib
+streamlit
+plotly
+
+# Database
+pymongo
+
+# Utilities
+tqdm

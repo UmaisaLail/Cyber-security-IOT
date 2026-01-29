@@ -1,0 +1,73 @@
+# ==========================================
+# 1. Environments (PROFESSIONAL ISOLATION)
+# ==========================================
+venv/
+.venv/
+env/
+*.env
+bin/
+lib/
+include/
+
+# ==========================================
+# 2. AI/ML/DL SPECIFIC (DATA & MODELS)
+# ==========================================
+# ALLOW Data for this submission (Lite versions)
+# data/raw/*
+# data/processed/*
+
+# ALLOW Models for this submission
+# models/**/*.pt
+# models/**/*.pth
+# models/**/*.zip
+# models/**/*.pkl
+# models/**/*.h5
+
+# ==========================================
+# 3. PYTHON ARTIFACTS
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# 4. IDEs & SYSTEM JUNK
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# 5. MONITORING & LOGS
+# ==========================================
+logs/
+*.log
+tensorboard/
+wandb/
+
+# ==========================================
+# 6. NODE.JS (API Server)
+# ==========================================
+node_modules/
+package-lock.json
